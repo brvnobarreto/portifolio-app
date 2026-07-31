@@ -1,0 +1,55 @@
+services:
+  - type: web
+    name: portifolio-frontend
+    env: docker
+    dockerfilePath: ./frontend/Dockerfile
+    envVars:
+      - key: VITE_API_URL
+        value: https://portifolio-backend.onrender.com/api
+    healthCheckPath: /
+
+  - type: web
+    name: portifolio-backend
+    env: docker
+    dockerfilePath: ./backend/Dockerfile
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3333
+      - key: CORS_ORIGIN
+        value: https://portifolio.onrender.com
+      - key: DB_HOST
+        fromDatabase:
+          name: portfolio-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: portfolio-db
+          property: port
+      - key: DB_USER
+        fromDatabase:
+          name: portfolio-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: portfolio-db
+          property: password
+      - key: DB_NAME
+        fromDatabase:
+          name: portfolio-db
+          property: database
+
+  - type: pserv
+    name: portfolio-db
+    env: docker
+    plan: free
+    envVars:
+      - key: MYSQL_ROOT_PASSWORD
+        generateValue: true
+      - key: MYSQL_DATABASE
+        value: portfolio
+      - key: MYSQL_USER
+        value: portfolio
+      - key: MYSQL_PASSWORD
+        generateValue: true
