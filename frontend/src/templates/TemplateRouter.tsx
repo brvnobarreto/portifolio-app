@@ -6,6 +6,7 @@ import { StudioTemplate } from "./StudioTemplate";
 import { TemplateGallery } from "./TemplateGallery";
 import { CaseDialog, PreviewBar } from "./shared";
 import "./templates.css";
+import "./studio-origin.css";
 
 export function TemplateRouter({
   id,

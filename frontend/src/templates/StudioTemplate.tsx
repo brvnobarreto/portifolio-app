@@ -8,31 +8,38 @@ export function StudioTemplate({
 }) {
   return (
     <main className="tp-studio" id="template-main">
+      <header className="studio-nav">
+        <a href="#inicio" className="studio-nav__brand">
+          Bruno Barreto
+        </a>
+        <nav aria-label="Navegação do portfólio">
+          <a href="#projetos">Trabalho</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#contato" className="studio-btn studio-btn--primary">
+            Contato <span aria-hidden="true">→</span>
+          </a>
+        </nav>
+      </header>
       <div className="studio-hero" id="inicio">
-        <header className="studio-nav">
-          <a href="#inicio">© Bruno Barreto</a>
-          <nav aria-label="Navegação do portfólio">
-            <a href="#projetos">Trabalho</a>
-            <a href="#sobre">Sobre</a>
-            <a href="#contato">Contato ↗</a>
-          </nav>
-        </header>
         <div className="studio-headline">
           <p className="tp-kicker">DESENVOLVIMENTO WEB & DESKTOP</p>
           <h1>
             Bruno <em>Barreto</em>
             <span>ideias em construção.</span>
           </h1>
-          <span className="studio-star" aria-hidden="true">
-            ✳
-          </span>
+          <p className="studio-hero__lead">
+            Interfaces com intenção. Soluções que fazem sentido.
+          </p>
+          <div className="studio-hero__actions">
+            <a href="#projetos" className="studio-btn studio-btn--primary">
+              Ver projetos <span aria-hidden="true">→</span>
+            </a>
+            <a href={profile.resume} download className="studio-btn">
+              Currículo <span aria-hidden="true">↓</span>
+            </a>
+          </div>
         </div>
         <div className="studio-hero__bottom">
-          <p>
-            Interfaces com intenção.
-            <br />
-            Soluções que fazem sentido.
-          </p>
           <a
             href="#projetos"
             className="studio-round"
