@@ -1,0 +1,68 @@
+[
+  {
+    "project": "gestao",
+    "repository": "https://github.com/brvnobarreto/gestao-app",
+    "commit": "f1f8840d6feb64d4f8c1b435ccdcd3d7d7d18768",
+    "includes_local_changes": false,
+    "captured_date": "2026-10-21",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "environment": "Local frontend with simulated session, fictional companies, operations, people, locations, documents and metrics. All API responses mocked; production and external network requests blocked. Original application interface used.",
+    "screenshots": [
+      {
+        "file": "gestao-demo-1.jpg",
+        "label": "Painel de progresso"
+      },
+      {
+        "file": "gestao-demo-2.jpg",
+        "label": "Indicadores de conexão"
+      }
+    ]
+  },
+  {
+    "project": "obrawiki",
+    "repository": "https://github.com/brvnobarreto/petr-app",
+    "commit": "c92efb3586a2c812cbc3fe246ed408bf26cf3b9d",
+    "includes_local_changes": true,
+    "captured_date": "2026-10-21",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "environment": "Local frontend with simulated session, fictional companies, operations, people, locations, documents and metrics. All API responses mocked; production and external network requests blocked. Original application interface used.",
+    "screenshots": [
+      {
+        "file": "obrawiki-demo-1.jpg",
+        "label": "Editor de documentos"
+      },
+      {
+        "file": "obrawiki-demo-2.jpg",
+        "label": "Quadro de atividades"
+      }
+    ]
+  },
+  {
+    "project": "alc",
+    "repository": "https://github.com/brvnobarreto/activity-log-controller",
+    "commit": "3a45d214538e64d73be0fe481d5940b6f4f96af8",
+    "includes_local_changes": false,
+    "captured_date": "2026-10-21",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "environment": "Local frontend with simulated session, fictional companies, operations, people, locations, documents and metrics. All API responses mocked; production and external network requests blocked. Original application interface used.",
+    "screenshots": [
+      {
+        "file": "alc-demo-1.jpg",
+        "label": "Dashboard operacional"
+      },
+      {
+        "file": "alc-demo-2.jpg",
+        "label": "Registro de atividades"
+      }
+    ]
+  }
+]
