@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { profile, type PortfolioProject } from "../data/portfolio";
 import { templateCatalog, templateHref, type TemplateId } from "./catalog";
 
@@ -108,11 +108,10 @@ export function CaseDialog({
 }) {
   const dialog = useRef<HTMLDialogElement | null>(null);
   const [screen, setScreen] = useState(0);
-  const [previous, setPrevious] = useState(project);
-  if (previous !== project) {
-    setPrevious(project);
+
+  useEffect(() => {
     setScreen(0);
-  }
+  }, [project]);
   return (
     <dialog
       ref={(node) => {

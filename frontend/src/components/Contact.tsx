@@ -1,35 +1,26 @@
 import { type FormEvent, useState } from "react";
-import { api } from "../api";
 import { profile } from "../data/portfolio";
 
 export function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState<
-    "idle" | "sending" | "success" | "error"
+    "idle" | "opening" | "success"
   >("idle");
   const [feedback, setFeedback] = useState("");
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (status === "sending") return;
-    setStatus("sending");
-    setFeedback("");
-    try {
-      await api.sendContact({
-        name: form.name.trim(),
-        email: form.email.trim(),
-        message: form.message.trim(),
-      });
-      setStatus("success");
-      setFeedback("Mensagem registrada! Obrigado pelo contato.");
-      setForm({ name: "", email: "", message: "" });
-    } catch (error) {
-      setStatus("error");
-      setFeedback(
-        error instanceof Error
-          ? error.message
-          : "Não foi possível registrar a mensagem. Você também pode usar o e-mail ao lado.",
-      );
-    }
+    if (status === "opening") return;
+    setStatus("opening");
+    const subject = `Contato pelo portfólio — ${form.name.trim()}`;
+    const body = [
+      `Nome: ${form.name.trim()}`,
+      `E-mail: ${form.email.trim()}`,
+      "",
+      form.message.trim(),
+    ].join("\n");
+    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setStatus("success");
+    setFeedback("Seu aplicativo de e-mail foi aberto com a mensagem preparada.");
   }
   return (
     <section
@@ -69,7 +60,7 @@ export function Contact() {
           className="contact__form"
           onSubmit={handleSubmit}
           aria-label="Mensagem de contato"
-          aria-busy={status === "sending"}
+          aria-busy={status === "opening"}
         >
           <label className="field">
             <span>SEU NOME</span>
@@ -112,17 +103,17 @@ export function Contact() {
           </label>
           <button
             className="btn btn--primary"
-            disabled={status === "sending"}
+            disabled={status === "opening"}
             type="submit"
           >
-            {status === "sending" ? "Registrando..." : "Enviar mensagem ↗"}
+            {status === "opening" ? "Abrindo e-mail..." : "Abrir e-mail ↗"}
           </button>
           <p className="contact__hint">
             Prefere escrever direto? Use o e-mail ao lado.
           </p>
           <p
             className={`contact__feedback contact__feedback--${status}`}
-            role={status === "error" ? "alert" : "status"}
+            role="status"
             aria-live="polite"
           >
             {feedback}

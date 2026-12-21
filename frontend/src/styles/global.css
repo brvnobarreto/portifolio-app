@@ -175,6 +175,35 @@ img {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+.error-state {
+  min-height: 100vh;
+  display: grid;
+  align-content: center;
+  gap: 16px;
+  padding: 48px 24px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+.error-state h1,
+.error-state p {
+  margin: 0;
+}
+.error-state > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.error-state button,
+.error-state a {
+  border: 1px solid var(--line, currentColor);
+  padding: 12px 16px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
 .skip-link {
   position: fixed;
   top: 12px;

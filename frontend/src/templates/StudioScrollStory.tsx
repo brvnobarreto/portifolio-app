@@ -68,21 +68,12 @@ export function StudioScrollStory({
     observer.observe(stage.current);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
-    // Warm the six local demonstration captures before the pinned sequence.
-    const images = projects.flatMap((project) =>
-      project.screenshots.map((shot) => {
-        const image = new Image();
-        image.src = shot.src;
-        return image;
-      }),
-    );
     schedule();
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
-      images.length = 0;
     };
   }, [staticMode]);
 
@@ -183,6 +174,7 @@ export function StudioScrollStory({
                     alt={shot.alt}
                     width="1440"
                     height="960"
+                    loading={screen === index ? "eager" : "lazy"}
                     decoding="async"
                     aria-hidden={screen !== index}
                     className={screen === index ? "is-visible" : ""}
