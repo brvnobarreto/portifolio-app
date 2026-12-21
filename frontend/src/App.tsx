@@ -5,6 +5,7 @@ import { About } from "./components/About";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
 import { TemplateRouter } from "./templates/TemplateRouter";
+import { AppDetail } from "./templates/AppDetail";
 import "./styles/components.css";
 
 export function App() {
@@ -18,6 +19,8 @@ export function App() {
   const templatePath = window.location.pathname.match(
     /^\/templates(?:\/([^/]+))?\/?$/,
   );
+  const appPath = window.location.pathname.match(/^\/apps\/([^/]+)\/?$/);
+  if (appPath) return <AppDetail slug={appPath[1]} />;
   if (preview === "portfolio")
     return <TemplateRouter id="estudio" preview={false} />;
   if ((preview && preview !== "previous") || templatePath) {

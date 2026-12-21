@@ -130,6 +130,59 @@ export const projects: PortfolioProject[] = [
     ],
   },
 ];
+
+export interface PortfolioApp {
+  id: string;
+  slug: string;
+  name: string;
+  eyebrow: string;
+  description: string;
+  detail: string;
+  stack: string[];
+  accent: "blue" | "green";
+  status: string;
+  features: string[];
+}
+
+export const apps: PortfolioApp[] = [
+  {
+    id: "pagamentos",
+    slug: "pagamentos",
+    name: "Pagamentos",
+    eyebrow: "ORGANIZAÇÃO FINANCEIRA",
+    description:
+      "Organiza contas, boletos e vencimentos para deixar o mês sob controle.",
+    detail:
+      "Centraliza compromissos financeiros, ajuda a acompanhar pagamentos e reúne lembretes em uma experiência mobile prática.",
+    stack: ["React Native", "Expo", "TypeScript", "Supabase"],
+    accent: "blue",
+    status: "Aplicativo em evolução",
+    features: [
+      "Organização de contas e boletos",
+      "Acompanhamento de vencimentos",
+      "Lembretes para manter o mês sob controle",
+    ],
+  },
+  {
+    id: "plant-app",
+    slug: "brotaqui",
+    name: "Brotaqui",
+    eyebrow: "CUIDADO COM PLANTAS",
+    description:
+      "Ajuda a identificar plantas e manter uma rotina de cuidados para cada espécie.",
+    detail:
+      "Reúne jardim, agenda de rega e adubação, histórico de cuidados e identificação de espécies guiada por inteligência artificial.",
+    stack: ["React Native", "Expo", "TypeScript", "Supabase", "OpenAI"],
+    accent: "green",
+    status: "Aplicativo em evolução",
+    features: [
+      "Jardim pessoal com histórico de cuidados",
+      "Agenda de rega e adubação",
+      "Identificação de espécies por foto",
+    ],
+  },
+];
+
 export const skillGroups = [
   {
     title: "Interface",

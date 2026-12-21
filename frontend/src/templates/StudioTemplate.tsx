@@ -1,6 +1,7 @@
 import { profile, skillGroups, type PortfolioProject } from "../data/portfolio";
 import { ContactBlock } from "./shared";
 import { StudioScrollStory } from "./StudioScrollStory";
+import { AppsSection } from "./AppsSection";
 export function StudioTemplate({
   onOpen,
 }: {
@@ -14,6 +15,7 @@ export function StudioTemplate({
         </a>
         <nav aria-label="Navegação do portfólio">
           <a href="#projetos">Trabalho</a>
+          <a href="#apps">Apps</a>
           <a href="#sobre">Sobre</a>
           <a href="#contato" className="studio-btn studio-btn--primary">
             Contato <span aria-hidden="true">→</span>
@@ -73,6 +75,7 @@ export function StudioTemplate({
         </div>
       </section>
       <StudioScrollStory onOpen={onOpen} />
+      <AppsSection />
       <section className="studio-about">
         <div>
           <p className="tp-kicker">UM POUCO MAIS</p>
