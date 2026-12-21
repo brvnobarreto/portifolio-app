@@ -1,4 +1,5 @@
 import { Request, Response } from "express";
+import { HttpError } from "../middlewares/errorHandler";
 import { portfolioService } from "../services/portfolioService";
 
 export async function getProfile(_req: Request, res: Response) {
@@ -12,7 +13,14 @@ export async function getSkills(_req: Request, res: Response) {
 }
 
 export async function getProjects(req: Request, res: Response) {
-  const featuredOnly = req.query.featured === "true";
+  const value = req.query.featured;
+  if (value !== undefined && value !== "true" && value !== "false") {
+    throw new HttpError(
+      400,
+      "O parâmetro featured deve ser true ou false.",
+    );
+  }
+  const featuredOnly = value === "true";
   const projects = await portfolioService.getProjects(featuredOnly);
   res.json(projects);
 }

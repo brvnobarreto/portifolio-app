@@ -1,89 +1,46 @@
-import { useEffect, useState } from "react";
-import { api } from "./api";
-import type { Experience, Profile, Project } from "./types";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
 import { Projects } from "./components/Projects";
-import { Timeline } from "./components/Timeline";
+import { About } from "./components/About";
 import { Contact } from "./components/Contact";
-import { LogoStrip } from "./components/LogoStrip";
 import { Footer } from "./components/Footer";
+import { TemplateRouter } from "./templates/TemplateRouter";
+import { AppDetail } from "./templates/AppDetail";
 import "./styles/components.css";
 
-interface PortfolioData {
-  profile: Profile | null;
-  projects: Project[];
-  experiences: Experience[];
-}
-
 export function App() {
-  const [data, setData] = useState<PortfolioData>({
-    profile: null,
-    projects: [],
-    experiences: [],
-  });
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    let active = true;
-
-    Promise.all([
-      api.getProfile(),
-      api.getProjects(),
-      api.getExperiences(),
-    ])
-      .then(([profile, projects, experiences]) => {
-        if (!active) return;
-        setData({ profile, projects, experiences });
-      })
-      .catch((err: Error) => {
-        if (active) setError(err.message);
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  if (loading) {
-    return (
-      <div className="app-state">
-        <div className="spinner" aria-label="Carregando" />
-      </div>
-    );
+  const preview =
+    document.documentElement.dataset.standalone === "true"
+      ? new URLSearchParams(window.location.search).get("template") ||
+        document.documentElement.dataset.previewTemplate
+      : new URLSearchParams(window.location.search).get("versao") === "anterior"
+        ? "previous"
+        : document.documentElement.dataset.previewTemplate;
+  const templatePath = window.location.pathname.match(
+    /^\/templates(?:\/([^/]+))?\/?$/,
+  );
+  const appPath = window.location.pathname.match(/^\/apps\/([^/]+)\/?$/);
+  if (appPath) return <AppDetail slug={appPath[1]} />;
+  if (preview === "portfolio")
+    return <TemplateRouter id="estudio" preview={false} />;
+  if ((preview && preview !== "previous") || templatePath) {
+    return <TemplateRouter id={preview || templatePath?.[1] || "gallery"} />;
   }
-
-  if (error || !data.profile) {
-    return (
-      <div className="app-state">
-        <div className="app-state__card card">
-          <h2>Não foi possível carregar o portfólio</h2>
-          <p>{error ?? "Perfil indisponível."}</p>
-          <p className="app-state__hint">
-            Verifique se a API está no ar em <code>/api/health</code>.
-          </p>
-        </div>
-      </div>
-    );
-  }
-
-  const { profile, projects, experiences } = data;
-
+  if (preview !== "previous")
+    return <TemplateRouter id="estudio" preview={false} />;
   return (
     <>
-      <Navbar name={profile.name} email={profile.email} />
-      <main>
-        <Hero profile={profile} />
-        <Projects projects={projects} />
-        <Timeline experiences={experiences} />
+      <a className="skip-link" href="#conteudo">
+        Pular para o conteúdo
+      </a>
+      <Navbar />
+      <main id="conteudo">
+        <Hero />
+        <Projects />
+        <About />
         <Contact />
-        <LogoStrip />
       </main>
-      <Footer profile={profile} />
+      <Footer />
     </>
   );
 }

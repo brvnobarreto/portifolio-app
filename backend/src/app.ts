@@ -7,9 +7,12 @@ import { router } from "./routes";
 
 export const app = express();
 
+// Render and the VPS place the application behind one reverse proxy. Trusting
+// only that hop prevents an arbitrary forwarded chain from spoofing req.ip.
+app.set("trust proxy", env.nodeEnv === "production" ? 1 : false);
 app.use(helmet());
 app.use(cors({ origin: env.corsOrigin }));
-app.use(express.json());
+app.use(express.json({ limit: "16kb" }));
 
 app.use("/api", router);
 

@@ -1,84 +1,68 @@
 import { useState } from "react";
-import type { Profile } from "../types";
+import { profile } from "../data/portfolio";
 
-function Portrait({ name, src }: { name: string; src: string }) {
+export function Hero() {
   const [failed, setFailed] = useState(false);
-  const initials = name
-    .split(" ")
-    .slice(0, 2)
-    .map((p) => p[0])
-    .join("")
-    .toUpperCase();
-
-  if (failed) {
-    return (
-      <div className="portrait portrait--fallback" aria-label={name}>
-        <span>{initials}</span>
-      </div>
-    );
-  }
-
   return (
-    <div className="portrait">
-      <img src={src} alt={name} onError={() => setFailed(true)} loading="eager" />
-    </div>
-  );
-}
-
-export function Hero({ profile }: { profile: Profile }) {
-  return (
-    <section className="hero" id="top">
-      <div className="container hero__inner">
-        <div className="hero__content">
-          <span className="badge hero__badge">
-            <span className="badge__dot" />
-            Aberto a novos projetos
-          </span>
-
-          <h1 className="hero__title">
-            Experiências bem construídas,
-            <span className="hero__title-accent"> feitas para durar.</span>
-          </h1>
-
-          <p className="hero__lead">{profile.bio}</p>
-
-          <div className="hero__actions">
-            <a href="#projetos" className="btn btn--primary">
-              Ver projetos no GitHub
-              <span className="btn__arrow">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                  <path
-                    d="M5 12h14M13 6l6 6-6 6"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </span>
-            </a>
-            <a href="#contato" className="btn btn--ghost">
-              Entrar em contato
-            </a>
-          </div>
-
-          <p className="hero__find">
-            Me encontre no{" "}
-            {profile.githubUrl && (
-              <a href={profile.githubUrl} target="_blank" rel="noreferrer">
-                GitHub
-              </a>
-            )}
-            {profile.githubUrl && profile.linkedinUrl && " e "}
-            {profile.linkedinUrl && (
-              <a href={profile.linkedinUrl} target="_blank" rel="noreferrer">
-                LinkedIn
-              </a>
-            )}
-            .
-          </p>
+    <section className="hero container" id="top" aria-labelledby="hero-title">
+      <div className="hero__copy">
+        <p className="eyebrow">
+          <span className="status-dot" /> Desenvolvimento full stack
+        </p>
+        <h1 id="hero-title">
+          Da ideia
+          <br />
+          <em>à experiência.</em>
+        </h1>
+        <p className="hero__intro">{profile.intro}</p>
+        <div className="hero__actions">
+          <a className="btn btn--primary" href="#projetos">
+            Explorar projetos <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            className="text-link"
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Meu GitHub <span aria-hidden="true">↗</span>
+          </a>
         </div>
-
-        <Portrait name={profile.name} src={profile.avatarUrl ?? "/portrait.jpg"} />
+      </div>
+      <figure className="hero__visual">
+        <span className="hero__asterisk" aria-hidden="true">
+          ∗
+        </span>
+        <div className="portrait-image">
+          {failed ? (
+            <span
+              className="portrait-fallback"
+              role="img"
+              aria-label="Bruno Barreto"
+            >
+              BB.
+            </span>
+          ) : (
+            <img
+              src={profile.portrait}
+              alt="Retrato de Bruno Barreto"
+              width="510"
+              height="640"
+              fetchPriority="high"
+              onError={() => setFailed(true)}
+            />
+          )}
+        </div>
+        <figcaption className="portrait-caption">
+          <span>Bruno Barreto</span>
+          <span>Em constante aprendizado.</span>
+        </figcaption>
+      </figure>
+      <div className="hero__bottom">
+        <span>React · TypeScript · Node.js</span>
+        <a href="#projetos">
+          Conheça meu trabalho <span aria-hidden="true">↓</span>
+        </a>
       </div>
     </section>
   );

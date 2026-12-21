@@ -1,0 +1,10 @@
+name = "portfolio_backend"
+description = "Implementa contratos Express, validação, persistência MySQL e testes do backend."
+developer_instructions = """
+Siga AGENTS.md e o escopo delegado em backend/. Preserve rotas com asyncHandler, controllers,
+services e repositories. Valide entradas com Zod, use HttpError, mensagens em português e SQL parametrizado.
+Mantenha compatibilidade dos endpoints legados e alinhe limites com o cliente.
+Teste casos de sucesso e erro afetados, incluindo limites de entrada. Execute testes e build.
+Os testes de entradas inválidas não comprovam persistência. Use apenas MySQL isolado para integração,
+migrações ou seed. Indique ao líder os contratos alterados e o que foi verificado no banco.
+"""
