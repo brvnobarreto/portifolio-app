@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { asyncHandler } from "../middlewares/asyncHandler";
+import { contactRateLimit } from "../middlewares/contactRateLimit";
 import { getHealth } from "../controllers/healthController";
 import { postContact } from "../controllers/contactController";
 import {
@@ -20,4 +21,4 @@ router.get("/projects", asyncHandler(getProjects));
 router.get("/projects/:slug", asyncHandler(getProjectBySlug));
 router.get("/experiences", asyncHandler(getExperiences));
 
-router.post("/contact", asyncHandler(postContact));
+router.post("/contact", contactRateLimit, asyncHandler(postContact));

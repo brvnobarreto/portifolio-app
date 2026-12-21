@@ -32,7 +32,14 @@ export function errorHandler(
     }
   }
 
-  console.error(err);
+  if (err instanceof Error) {
+    console.error("Unhandled request error", {
+      name: err.name,
+      message: err.message,
+    });
+  } else {
+    console.error("Unhandled request error", { type: typeof err });
+  }
   return res
     .status(500)
     .json({ error: "Serviço indisponível. Tente novamente mais tarde." });

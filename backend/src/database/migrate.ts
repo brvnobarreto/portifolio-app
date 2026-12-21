@@ -1,28 +1,68 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { pool, waitForDatabase } from "./pool";
+import { RowDataPacket } from "mysql2";
 
-/**
- * Applies the SQL schema. Statements are idempotent (CREATE TABLE IF NOT EXISTS),
- * so this can safely run on every deploy.
- */
-export async function migrate(): Promise<void> {
-  await waitForDatabase();
+export interface Migration {
+  version: number;
+  name: string;
+  sql: string;
+}
 
-  const schema = readFileSync(join(__dirname, "schema.sql"), "utf-8");
-  const statements = schema
-    // Strip full-line SQL comments so they don't swallow the statement that follows.
+export function splitSqlStatements(sql: string): string[] {
+  return sql
     .replace(/^\s*--.*$/gm, "")
     .split(";")
-    .map((s) => s.trim())
-    .filter((s) => s.length > 0);
+    .map((statement) => statement.trim())
+    .filter(Boolean);
+}
 
+export const migrations: Migration[] = [
+  {
+    version: 1,
+    name: "initial-schema",
+    sql: readFileSync(join(__dirname, "schema.sql"), "utf-8"),
+  },
+];
+
+export async function migrate(): Promise<void> {
+  await waitForDatabase();
   const conn = await pool.getConnection();
   try {
-    for (const statement of statements) {
-      await conn.query(statement);
+    await conn.query(`
+      CREATE TABLE IF NOT EXISTS schema_migrations (
+        version INT UNSIGNED PRIMARY KEY,
+        name VARCHAR(255) NOT NULL,
+        applied_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+    `);
+
+    const [rows] = await conn.query<(RowDataPacket & { version: number })[]>(
+      "SELECT version FROM schema_migrations ORDER BY version ASC",
+    );
+    const applied = new Set(rows.map((row) => Number(row.version)));
+    let appliedCount = 0;
+
+    for (const migration of migrations) {
+      if (applied.has(migration.version)) continue;
+
+      await conn.beginTransaction();
+      try {
+        for (const statement of splitSqlStatements(migration.sql)) {
+          await conn.query(statement);
+        }
+        await conn.execute(
+          "INSERT INTO schema_migrations (version, name) VALUES (?, ?)",
+          [migration.version, migration.name],
+        );
+        await conn.commit();
+        appliedCount += 1;
+      } catch (error) {
+        await conn.rollback();
+        throw error;
+      }
     }
-    console.log(`Migration complete: ${statements.length} statements applied.`);
+    console.log(`Migration complete: ${appliedCount} version(s) applied.`);
   } finally {
     conn.release();
   }

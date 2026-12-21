@@ -69,3 +69,27 @@ test("oversized payload returns 413 without accessing the database", async () =>
   });
   assert.equal(response.status, 413);
 });
+
+test("invalid featured query parameter returns 400 before accessing the database", async () => {
+  const response = await fetch(`${base}/api/projects?featured=yes`);
+  assert.equal(response.status, 400);
+  assert.match(((await response.json()) as { error: string }).error, /featured/);
+});
+
+test("contact endpoint limits repeated attempts by client", async () => {
+  const body = JSON.stringify({ name: "A", email: "invalido", message: "curta" });
+  const responses = await Promise.all(
+    Array.from({ length: 6 }, () =>
+      fetch(`${base}/api/contact`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body,
+      }),
+    ),
+  );
+
+  assert.ok(responses.every((response) => response.status === 400 || response.status === 429));
+  const limited = responses.find((response) => response.status === 429);
+  assert.ok(limited);
+  assert.ok(Number(limited.headers.get("retry-after")) > 0);
+});
