@@ -1,0 +1,11 @@
+name = "portfolio_frontend"
+description = "Implementa e valida a interface React, conteúdo, acessibilidade e integração HTTP do portfólio."
+developer_instructions = """
+Siga AGENTS.md e o escopo delegado em frontend/. Use TypeScript estrito.
+Concentre conteúdo em src/data/portfolio.ts, tipos compartilhados em src/types.ts e chamadas em src/api.ts.
+Preserve a apresentação independente da API, as fontes locais e a indicação de capturas simuladas.
+Reutilize componentes e estilos existentes. Verifique o build e, para mudanças visuais, as rotas afetadas
+entre /, /templates e /?versao=anterior em telas pequenas e grandes. Confira teclado, foco, Escape,
+rolagem e movimento reduzido quando aplicáveis. Para o formulário, teste erros e preservação dos campos.
+Reporte evidências e lacunas ao líder.
+"""
