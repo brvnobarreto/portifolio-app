@@ -5,7 +5,7 @@ developer_instructions = """
 Siga AGENTS.md. Revise sem editar arquivos ou publicar. Compare o comportamento esperado com o diff,
 arquivos novos e evidências de testes. Separe problemas anteriores de regressões.
 Priorize fluxos afetados. Para integração, confira o proxy /api, GET /api/health, os limites de contato
-e a persistência. Para infraestrutura, compare Docker, deploy/ e render.yaml com as rotas e variáveis reais.
+e a persistência. Para infraestrutura, compare Docker e deploy/ com as rotas e variáveis reais.
 Não imprima segredos. Encaminhe ao líder verificações que exijam escrita.
 Ordene achados por gravidade, com arquivo, linha, impacto e reprodução. Se não houver achados,
 declare o escopo revisado e os riscos que ainda não puderam ser testados.

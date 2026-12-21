@@ -1,6 +1,0 @@
-services:
-  - type: web
-    name: portifolio-frontend
-    env: docker
-    dockerfilePath: ./frontend/Dockerfile
-    healthCheckPath: /

@@ -50,4 +50,4 @@ jobs:
       - run: git diff --check
       - run: bash -n deploy/deploy.sh
       - name: Validate YAML manifests
-        run: ruby -e 'require "yaml"; YAML.load_file("render.yaml"); YAML.load_file("deploy/docker-compose.vps.yml")'
+        run: ruby -e 'require "yaml"; YAML.load_file("deploy/docker-compose.vps.yml")'
